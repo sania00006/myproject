@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Luxora — Fashion for Everyone</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+    <div class="brand-and-nav">
+        <h1 id="brand">Luxora</h1>
+        <nav id="main-nav">
+            <a href="#" data-category="home" class="nav-link active">Home</a>
+            <a href="#" data-category="women" class="nav-link">Women</a>
+            <a href="#" data-category="men" class="nav-link">Men</a>
+            <a href="#" data-category="kids" class="nav-link">Kids</a>
+            <a href="#" data-category="shoes" class="nav-link">Shoes</a>
+            <a href="#" data-category="accessories" class="nav-link">Accessories</a>
+        </nav>
+    </div>
+
+    <div class="header-right">
+        <input id="searchInput" type="text" placeholder="Search products..." />
+        <div class="icons" aria-hidden="false">
+            <span id="wishlist-btn" class="icon" onclick="togglePopup('wishlist')">❤
+                <span id="wishlist-count" class="badge">0</span>
+            </span>
+            <span id="cart-btn" class="icon" onclick="togglePopup('cart')">🛒
+                <span id="cart-count" class="badge">0</span>
+            </span>
+        </div>
+    </div>
+</header>
+
+<div id="overlay" class="overlay" onclick="closeAllPopups()"></div>
+
+<div class="hero">
+    Trendy Fashion for Everyone — Luxora
+</div>
+
+<main id="main-content">
+    <section id="featured">
+        <h2>Explore Our Collection</h2>
+        <div id="featured-products" class="grid"></div>
+    </section>
+
+    <section id="women" class="category-section">
+        <h2>Women Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('women','Dresses')">Dresses</button>
+            <button onclick="showSubcat('women','Kurtis')">Kurtis</button>
+            <button onclick="showSubcat('women','Jeans')">Jeans</button>
+            <button onclick="showSubcat('women','Skirts')">Skirts</button>
+            <button onclick="showSubcat('women','Tops')">Tops</button>
+        </div>
+        <div id="women-products" class="grid"></div>
+    </section>
+
+    <section id="men" class="category-section">
+        <h2>Men Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('men','Shirts')">Shirts</button>
+            <button onclick="showSubcat('men','Jeans')">Jeans</button>
+            <button onclick="showSubcat('men','Tshirts')">T-Shirts</button>
+            <button onclick="showSubcat('men','Jackets')">Jackets</button>
+        </div>
+        <div id="men-products" class="grid"></div>
+    </section>
+
+    <section id="kids" class="category-section">
+        <h2>Kids Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('kids','Boys Clothing')">Boys Clothing</button>
+            <button onclick="showSubcat('kids','Girls Clothing')">Girls Clothing</button>
+        </div>
+        <div id="kids-products" class="grid"></div>
+    </section>
+
+    <section id="shoes" class="category-section">
+        <h2>Shoes Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('shoes','Heels')">Women Heels</button>
+            <button onclick="showSubcat('shoes','Sneakers')">Sneakers</button>
+            <button onclick="showSubcat('shoes','Mens Shoes')">Men's Shoes</button>
+        </div>
+        <div id="shoes-products" class="grid"></div>
+    </section>
+
+    <section id="accessories" class="category-section">
+        <h2>Accessories Collection</h2>
+        <div class="subcat-buttons">
+            <button onclick="showSubcat('accessories','Bracelets')">Bracelets</button>
+            <button onclick="showSubcat('accessories','Necklaces')">Necklaces</button>
+            <button onclick="showSubcat('accessories','Sunglasses')">Sunglasses</button>
+        </div>
+        <div id="accessories-products" class="grid"></div>
+    </section>
+</main>
+
+<!-- Image popup -->
+<div class="popup" id="imagePopup" aria-hidden="true">
+    <button class="close-btn" onclick="togglePopup('imagePopup')">Close</button>
+    <img id="popupImg" src="" alt="" style="width:100%; border-radius:10px;" />
+    <p id="popupName" style="text-align:center; margin-top:10px; font-weight:bold;"></p>
+</div>
+
+<!-- Cart popup -->
+<div class="popup" id="cart" aria-hidden="true">
+    <button class="close-btn" onclick="togglePopup('cart')">Close</button>
+    <h2>Your Cart</h2>
+    <ul id="cartItems"></ul>
+    <p class="total" id="cartTotal">Total: ₹0</p>
+    <button class="pay-btn" onclick="showPayment()">Proceed to Pay</button>
+
+    <div class="payment-methods" id="paymentMethods">
+        <h3>Select Payment Method</h3>
+        <button onclick="confirmPayment('UPI')">UPI</button>
+        <button onclick="confirmPayment('Cash on Delivery')">Cash on Delivery (COD)</button>
+    </div>
+</div>
+
+<!-- Wishlist popup -->
+<div class="popup" id="wishlist" aria-hidden="true">
+    <button class="close-btn" onclick="togglePopup('wishlist')">Close</button>
+    <h2>Your Wishlist</h2>
+    <ul id="wishlistItems"></ul>
+</div>
+
+<footer>© 2025 Luxora | Fashion for Everyone</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
